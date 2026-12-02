@@ -1,8 +1,8 @@
 /* Base styles for the web UI shell and the built-in pages (RS-07 section 9). Original Shunt code. */
 :root{
-  --bg:#07090c; --bg2:#0d1117; --card:#111720; --card2:#161e29; --line:#243040; --line2:#2f3d52;
-  --text:#e8eef6; --dim:#93a1b5; --faint:#5d6b80;
-  --accent:#2ee6c4; --accent2:#4aa3ff; --warn:#ffb020; --bad:#ff5470; --good:#3ddc84; --master:#ffd24a;
+  --bg:#0e1116; --bg2:#12161c; --card:#171b22; --card2:#1c222b; --line:#2a303a; --line2:#2f3d52;
+  --text:#e6e8ec; --dim:#8a929e; --faint:#5d6b80;
+  --accent:#4fb6c4; --accent2:#e8532a; --warn:#ffb020; --bad:#ff5470; --good:#7bc96f; --master:#ffd24a;
   --radius:14px; --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
@@ -133,3 +133,44 @@ body.stage .stagebar{display:flex}
 /* FS-00 extension slots: a slot and its widget wrappers generate no box, so an empty slot changes nothing */
 .slot,.slot>.w{display:contents}
 .slot>.w.off{display:none}
+
+/* Circuit Drift Labs shared palette and navigation. No remote resources. */
+:root {
+  --cdl-background: #0E1116;
+  --cdl-panel: #171B22;
+  --cdl-border: #2A303A;
+  --cdl-primary: #E8532A;
+  --cdl-secondary: #4FB6C4;
+  --cdl-text: #E6E8EC;
+  --cdl-muted: #8A929E;
+  --cdl-success: #7BC96F;
+  --cdl-warning: #F2C14E;
+  --cdl-font: Inter, "Space Grotesk", system-ui, sans-serif;
+}
+.cdl-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  max-width: 100%;
+  padding: .5rem .75rem;
+  border: 1px solid var(--cdl-border);
+  border-radius: 4px;
+  background: var(--cdl-panel);
+  color: var(--cdl-text);
+  font: 600 .875rem/1.4 var(--cdl-font);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.cdl-home-link svg, .cdl-home-link img {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+}
+.cdl-home-link:hover { color: var(--cdl-secondary); }
+.cdl-home-link:focus-visible { outline: 3px solid var(--cdl-secondary); outline-offset: 3px; }
+.cdl-footer { margin-block: 1.5rem; }
+@media (forced-colors: active) {
+  .cdl-home-link { border: 1px solid LinkText; color: LinkText; }
+}
+
+.cdl-footer { padding-inline: 20px; }
